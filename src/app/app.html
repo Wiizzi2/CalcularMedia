@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Sistema de Média</h2>
+
+  <label>Nome do Aluno</label>
+  <input type="text" [(ngModel)]="nome">
+
+  <label>Nota 1</label>
+  <input type="number" [(ngModel)]="nota1">
+
+  <label>Nota 2</label>
+  <input type="number" [(ngModel)]="nota2">
+
+  <label>Nota 3</label>
+  <input type="number" [(ngModel)]="nota3">
+
+  <button (click)="calcularMedia()">Calcular</button>
+  <button (click)="limpar()">Limpar</button>
+
+  <p class="erro">{{ mensagemErro }}</p>
+
+  @if (media !== null) {
+    <div class="resultado">
+      <p><strong>Aluno:</strong> {{ nome }}</p>
+      <p><strong>Média:</strong> {{ media }}</p>
+      <p>
+        <strong>Situação:</strong>
+        <span [class]="classeSituacao">
+          {{ situacao }}
+        </span>
+      </p>
+    </div>
+  }
+</div>
